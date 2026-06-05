@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Weather Application</title>
+    
+    <!-- Font Awesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts for Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="title">
+                <i class="fas fa-cloud-sun"></i> Weather Today
+            </h1>
+            <p class="subtitle">Get weather information for any city</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Enter city name..."
+                    aria-label="Search city"
+                >
+                <button id="searchBtn" class="search-btn" aria-label="Search button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <p id="searchHint" class="search-hint">Press Enter or click the search button</p>
+        </div>
+
+        <!-- Error Message Section -->
+        <div id="errorContainer" class="error-container hidden">
+            <i class="fas fa-exclamation-circle"></i>
+            <p id="errorMessage"></p>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loadingSpinner" class="loading-spinner hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Weather Card -->
+        <div id="weatherCard" class="weather-card hidden">
+            <!-- City and Date Info -->
+            <div class="weather-header">
+                <div class="city-info">
+                    <h2 id="cityName" class="city-name"></h2>
+                    <p id="date" class="date"></p>
+                </div>
+            </div>
+
+            <!-- Main Weather Display -->
+            <div class="weather-main">
+                <!-- Weather Icon -->
+                <div class="weather-icon-container">
+                    <img id="weatherIcon" class="weather-icon" src="" alt="Weather icon">
+                </div>
+
+                <!-- Temperature and Condition -->
+                <div class="temperature-section">
+                    <div class="temperature">
+                        <span id="temperature" class="temp-value"></span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <p id="weatherCondition" class="weather-condition"></p>
+                </div>
+            </div>
+
+            <!-- Weather Details Grid -->
+            <div class="weather-details">
+                <!-- Humidity -->
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <i class="fas fa-droplets detail-icon humidity-icon"></i>
+                        <span class="detail-label">Humidity</span>
+                    </div>
+                    <p id="humidity" class="detail-value">--%</p>
+                </div>
+
+                <!-- Wind Speed -->
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <i class="fas fa-wind detail-icon wind-icon"></i>
+                        <span class="detail-label">Wind Speed</span>
+                    </div>
+                    <p id="windSpeed" class="detail-value">-- m/s</p>
+                </div>
+
+                <!-- Feels Like -->
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <i class="fas fa-temperature-half detail-icon feels-icon"></i>
+                        <span class="detail-label">Feels Like</span>
+                    </div>
+                    <p id="feelsLike" class="detail-value">--°C</p>
+                </div>
+
+                <!-- Pressure -->
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <i class="fas fa-gauge detail-icon pressure-icon"></i>
+                        <span class="detail-label">Pressure</span>
+                    </div>
+                    <p id="pressure" class="detail-value">-- hPa</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Default Message -->
+        <div id="defaultMessage" class="default-message">
+            <i class="fas fa-search"></i>
+            <p>Search for a city to see the weather</p>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
